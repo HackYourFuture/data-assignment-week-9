@@ -6,7 +6,7 @@
 CREATE OR REPLACE VIEW vw_dim_zones AS
 SELECT
     -- TODO
-FROM raw_zones;
+FROM nyc_taxi.raw_zones;
 
 -- Fact: one row per taxi trip.
 --   - Exclude rows where fare_amount is less than 0.
@@ -16,7 +16,7 @@ FROM raw_zones;
 CREATE OR REPLACE VIEW vw_fact_trips AS
 SELECT
     -- TODO
-FROM raw_trips
+FROM nyc_taxi.raw_trips
 -- TODO: WHERE fare_amount >= 0
 ;
 

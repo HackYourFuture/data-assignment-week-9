@@ -1,5 +1,5 @@
 -- Task 1: Data Quality Audit
--- Run every query against raw_trips / raw_zones in YOUR OWN schema (not public).
+-- Run every query against nyc_taxi.raw_trips / nyc_taxi.raw_zones in YOUR OWN schema (not public).
 -- The shared pattern is a query that returns the bad rows (or a count).
 -- Zero rows back means the check passed.
 
@@ -15,6 +15,6 @@
 -- TODO: SELECT MIN(fare_amount), MAX(fare_amount), and a count of rows where fare_amount < 0.
 
 
--- 4. Relationship check: which pickup_location_id values in raw_trips do NOT exist in raw_zones?
--- TODO: LEFT JOIN raw_zones ... WHERE z.location_id IS NULL  (or NOT EXISTS).
+-- 4. Relationship check: which pickup_location_id values in nyc_taxi.raw_trips do NOT exist in nyc_taxi.raw_zones?
+-- TODO: LEFT JOIN nyc_taxi.raw_zones ... WHERE z.location_id IS NULL  (or NOT EXISTS).
 -- Do NOT use NOT IN: a single NULL in the subquery hides every orphan.
