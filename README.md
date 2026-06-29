@@ -16,10 +16,11 @@ Fill in these files (starters are provided). Keep them at the repo root and do n
 | `verification_results.sql` | Task 4 | Verification queries (volume, revenue, geospatial, time patterns) |
 | `assets/borough_count.png` | Task 4 | Screenshot of the per-borough row-count result |
 | `AI_ASSIST.md` | Task 5 | One documented LLM session |
+| `README.md` (this file) | Task 1 | Add a `## Findings` section summarising your audit results |
 
 ## Tasks (summary)
 
-1. **Data Quality Audit** (`validation_queries.sql`): find duplicate trips, count NULL pickup/dropoff location IDs, check the `fare_amount` range for negatives, and find `pickup_location_id` values not present in `nyc_taxi.raw_zones`.
+1. **Data Quality Audit** (`validation_queries.sql`): find duplicate trips, count NULL pickup/dropoff location IDs, check the `fare_amount` range for negatives, and find `pickup_location_id` values not present in `nyc_taxi.raw_zones`. Then add a `## Findings` section to this README with your actual results (counts, not just "I checked").
 2. **Star Schema Views** (`schema_setup.sql`): `vw_dim_zones` (one row per `location_id`, the primary key) and `vw_fact_trips` (one row per trip; exclude `fare_amount < 0`; cast `pickup_datetime` to `TIMESTAMP`; keep the location IDs so it joins to `vw_dim_zones`).
 3. **Data Dictionary** (`data_dictionary.md`): state each view's grain in one sentence, identify keys, list measures.
 4. **Verification Queries** (`verification_results.sql`): query the views for volume, revenue, geospatial, and time-pattern questions, joining through `vw_dim_zones` for any borough/zone name. Save a screenshot of the per-borough counts to `assets/borough_count.png`.
